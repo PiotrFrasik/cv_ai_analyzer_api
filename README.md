@@ -19,13 +19,13 @@ Migrations run automatically on container start. Swagger docs available at `http
 ## Testing
 
 ```bash
-docker compose exec web python manage.py test --noinput
+docker compose exec cv-web python manage.py test --noinput
 ```
 
 Or using a one-off container:
 
 ```bash
-docker compose run --rm web python manage.py test --noinput
+docker compose run --rm cv-web python manage.py test --noinput
 ```
 
 ## API
@@ -66,13 +66,13 @@ When a CV or Job Offer is created, the system automatically pairs matching docum
 All Celery worker activity is logged to stdout/stderr and visible via:
 
 ```bash
-docker compose logs celery -f
+docker compose logs cv-celery -f
 ```
 
 Each analysis task logs its lifecycle — task received, status transitions (`pending → processing → done/failed`), Gemini response time, and retry attempts. To inspect what a worker did for a specific analysis:
 
 ```bash
-docker compose logs celery | grep "analysis_id=<id>"
+docker compose logs cv-celery | grep "analysis_id=<id>"
 ```
 
 ## License

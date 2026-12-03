@@ -1,12 +1,12 @@
 services:
 
-  redis:
+  cv-redis:
     image: redis:7-alpine
     container_name: redis-cv
     restart: unless-stopped
     mem_limit: 64m
 
-  db:
+  cv-db:
     image: postgres:16
     container_name: postgres-cv
     restart: unless-stopped
@@ -23,11 +23,11 @@ services:
       timeout: 5s
       retries: 5
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - cv_postgres_data:/var/lib/postgresql/data
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
 
-  web:
+  cv-web:
     build: .
     container_name: django-cv
     restart: unless-stopped
@@ -41,12 +41,12 @@ services:
     env_file:
       - .env
     depends_on:
-      redis:
+      cv-redis:
         condition: service_started
-      db:
+      cv-db:
         condition: service_healthy
 
-  celery:
+  cv-celery:
     build: .
     container_name: celery-cv
     restart: unless-stopped
@@ -57,11 +57,11 @@ services:
     env_file:
       - .env
     depends_on:
-      redis:
+      cv-redis:
         condition: service_started
-      db:
+      cv-db:
         condition: service_healthy
 
 volumes:
-  postgres_data:
+  cv_postgres_data:
     name: cv_analyzer_postgres_data
