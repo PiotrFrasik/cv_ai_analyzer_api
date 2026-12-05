@@ -7,7 +7,7 @@ services:
     mem_limit: 64m
 
   cv-db:
-    image: postgres:16
+    image: postgres:18
     container_name: postgres-cv
     restart: unless-stopped
     mem_limit: 150m
@@ -23,7 +23,7 @@ services:
       timeout: 5s
       retries: 5
     volumes:
-      - cv_postgres_data:/var/lib/postgresql/data
+      - cv_postgres_data:/var/lib/postgresql
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
 
